@@ -88,10 +88,12 @@ Run tack from `~/.local/share/chezmoi/nixos` or a folder below it. tack looks fo
 
 ### Give tack a GitHub token
 
-tack asks the GitHub API to compare commits. Without credentials it hits GitHub's anonymous rate limit fast, and `look` reports pins it could not compare as `unverified` or prints `auth: github.com: no usable credentials`. It looks for a token in this order: `GITHUB_TOKEN` or `GH_TOKEN`, then `~/.netrc`, then git's credential helper. With `gh` logged in, this is enough:
+tack asks the GitHub API to compare commits. Without credentials it hits GitHub's anonymous rate limit fast, and `look` reports pins it could not compare as `unverified` or prints `auth: github.com: no usable credentials`. For github.com it reads a token from `GITHUB_TOKEN`, then `GH_TOKEN`, and from nix.conf's `access-tokens` only when `TACK_NIX_CONF_TOKENS=1` is set. `~/.netrc` and git's credential helper are not used for the GitHub API, only for plain git and https downloads. Any token works, including the OAuth token `gh` already holds.
 
-```console
-$ export GITHUB_TOKEN=$(gh auth token)
+You don't need to set anything: `dot_zshrc` wraps `tack` so it gets `GITHUB_TOKEN` only while it runs, from `GITHUB_READONLY` or else from `gh auth token`. The token stays out of every other process's environment:
+
+```zsh
+tack() { GITHUB_TOKEN="${GITHUB_READONLY:-$(gh auth token 2> /dev/null)}" command tack "$@"; }
 ```
 
 ### See what an update would bring
