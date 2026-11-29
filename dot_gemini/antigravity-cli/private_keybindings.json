@@ -20,7 +20,7 @@
   "navigation.down": ["down"],
   "navigation.go_to_bottom": ["ctrl+end"],
   "navigation.go_to_top": ["ctrl+home"],
-  "navigation.half_page_down": ["shift+down"],
+  "navigation.half_page_down": ["ctrl+d", "shift+down"],
   "navigation.half_page_up": ["ctrl+u", "shift+up"],
   "navigation.left": ["left"],
   "navigation.page_down": ["pgdown"],
