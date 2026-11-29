@@ -103,6 +103,10 @@ if command -v crib > /dev/null ; then
   }
 fi
 
+if command -v tack > /dev/null ; then
+  tack() { GITHUB_TOKEN="${GITHUB_READONLY:-$(gh auth token 2> /dev/null)}" command tack "$@"; }
+fi
+
 # agy has no setting for this flag. Same check as .chezmoi.toml.tmpl.
 if command -v agy > /dev/null && [[ -n $CODESPACES || -n $REMOTE_CONTAINERS || -n $KUBERNETES_SERVICE_HOST || -n $container ||
   -e /run/.containerenv || -e /.dockerenv || -e /run/systemd/container ]]; then
