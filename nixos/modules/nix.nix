@@ -1,24 +1,24 @@
 {
-  flake.modules.nixos.nix = {
-    nix.settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      auto-optimise-store = true;
-    };
-    nix.gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 14d";
-    };
-    nixpkgs.config.allowUnfree = true;
+  flake.modules.nixos.nix =
+    { config, ... }:
+    {
+      nix.settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        auto-optimise-store = true;
+      };
+      nixpkgs.config.allowUnfree = true;
 
-    programs.nh = {
-      enable = true;
-      # clean.enable = true;
-      # clean.extraArgs = "--keep-since 4d --keep 3";
-      flake = "~/.local/share/chezmoi/nixos";
+      programs.nh = {
+        enable = true;
+        clean = {
+          enable = true;
+          dates = "weekly";
+          extraArgs = "--keep 10 --keep-since 14d --keep-one";
+        };
+        flake = "${config.users.users.${config.my.user}.home}/.local/share/chezmoi/nixos";
+      };
     };
-  };
 }

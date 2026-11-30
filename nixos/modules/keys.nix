@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.keys =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       services.pcscd.enable = true;
       # pcscd is built with polkit here, and polkit only grants card access inside a login session. scdaemon runs under
@@ -8,7 +8,7 @@
       security.polkit.extraConfig = ''
         polkit.addRule(function (action, subject) {
           if ((action.id == "org.debian.pcsc-lite.access_pcsc" || action.id == "org.debian.pcsc-lite.access_card")
-              && subject.user == "mgajewskik") {
+              && subject.user == "${config.my.user}") {
             return polkit.Result.YES;
           }
         });

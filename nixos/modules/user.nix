@@ -1,13 +1,26 @@
 {
   flake.modules.nixos.user =
-    { pkgs, ... }:
     {
-      users.users.mgajewskik = {
-        isNormalUser = true;
-        extraGroups = [ "wheel" ];
-        shell = pkgs.zsh;
-        linger = true;
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      options.my.user = lib.mkOption {
+        type = lib.types.nonEmptyStr;
+        default = "mgajewskik";
+        description = "Primary user for this host.";
       };
-      programs.zsh.enable = true;
+
+      config = {
+        users.users.${config.my.user} = {
+          isNormalUser = true;
+          extraGroups = [ "wheel" ];
+          shell = pkgs.zsh;
+          linger = true;
+        };
+        programs.zsh.enable = true;
+      };
     };
 }
