@@ -206,7 +206,7 @@ alias tksv='tmux kill-server'
 alias tkss='tmux kill-session -t'
 
 alias c="chezmoi"
-[[ -e /etc/NIXOS ]] && alias nrs="sudo nixos-rebuild switch --flake $HOME/.local/share/chezmoi/nixos"
+[[ -e /etc/NIXOS ]] && alias nrs="sudo nixos-rebuild switch --flake $HOME/homelab/nixos"
 if [[ -e /etc/NIXOS ]]; then
   needs-reboot() {
     diff <(readlink /run/booted-system/{kernel,initrd,kernel-modules}) \

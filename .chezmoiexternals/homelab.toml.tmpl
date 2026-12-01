@@ -1,0 +1,7 @@
+{{- if and .nixos (not .container) -}}
+["homelab"]
+type = "git-repo"
+url = "https://github.com/mgajewskik/homelab.git"
+clone.args = ["--config", "remote.origin.pushurl=git@github.com:mgajewskik/homelab.git"]
+pull.args = ["--ff-only"]
+{{- end -}}

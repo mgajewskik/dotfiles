@@ -54,10 +54,11 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply mgajewskik
   - upgrade all: `mise lock -g --bump && mise install`
   - remove: delete it from the config, then `mise lock -g`
   - then `chezmoi add ~/.config/mise/mise.lock`
-- **Nix**, on NixOS: the same tools from nixos-unstable in `nixos/modules/tools.nix` (crib in `nixos/modules/pkgs/crib.nix`),
-  which x1 installs system-wide, chezmoi and mise included; jq comes from stable. A tool added
-  to mise goes there too, then `nh os switch`. Moving a host over,
-  devenv, and NixOS agent containers: [`nixos/devenv/README.md`](nixos/devenv/README.md).
+- **Nix**, on NixOS: the same tools from nixos-unstable in `nixos/modules/tools.nix` of my
+  [homelab](https://github.com/mgajewskik/homelab) repo (crib in `nixos/modules/pkgs/crib.nix`), which chezmoi clones to
+  `~/homelab` on NixOS hosts and x1 installs system-wide, chezmoi and mise included; jq comes from stable. A tool added
+  to mise goes there too, then `nh os switch`. Moving a host over, devenv, and NixOS agent containers: homelab's
+  [`nixos/devenv/README.md`](https://github.com/mgajewskik/homelab/blob/main/nixos/devenv/README.md).
 - **yazi**: after `ya pkg add` or `ya pkg upgrade`, `chezmoi re-add ~/.config/yazi/package.toml`.
 - **herdr**: plugins are listed in `.chezmoiscripts/run_onchange_after_plugins_herdr.sh.tmpl`; changing its
   `refreshed:` date updates them all.
