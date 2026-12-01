@@ -1,7 +1,7 @@
 // Reference for my dev containers: every option I use, explained. This one tests this repo.
 // default/ (desktop and browser) and mini/ (neither) are the same setup without comments, ready to use:
 // copy one's devcontainer.json to <project>/.devcontainer/ and default/.cribrc to <project>/
-// Before the first `crib up`, run `claude-path` in the project root: it creates the host folder the Claude mount needs.
+// default/ and mini/ assume the project lives under ~/dev/<name>; elsewhere or with non-alphanumeric folder names, run `claude-path`.
 {
   "name": "dotfiles-test",
   "image": "mcr.microsoft.com/devcontainers/base:debian",
@@ -62,16 +62,16 @@
   // "remoteEnv": {
   //   "EXAMPLE_API_TOKEN": "${localEnv:EXAMPLE_API_TOKEN}"
   // },
-  // Claude keys its memory by path with non-alphanumerics as "-": a project folder named with anything else
-  // (my_app, app.v2) needs the key from `claude-path` in place of -workspaces-${localWorkspaceFolderBasename}
+  // Mount the host project's Claude folder onto the container's /workspaces/<name> key so host and container share
+  // sessions and memory. default/ and mini/ assume ~/dev/<name>; run `claude-path` for other locations or names with _ or .
   "mounts": [
     // a host folder, read-only
     // "type=bind,source=${localEnv:HOME}/data,target=/data,readonly",
     "type=bind,source=${localEnv:XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.extra,target=/run/host-gpg/S.gpg-agent",
-    "type=bind,source=${localEnv:HOME}/.claude/projects/-workspaces-chezmoi-mount,target=/home/vscode/.claude/projects/-workspaces-chezmoi"
+    "type=bind,source=${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}--local-share-chezmoi,target=/home/vscode/.claude/projects/-workspaces-chezmoi"
   ],
   // runs on my host before the container is created
-  // "initializeCommand": "mkdir -p ${localEnv:HOME}/data",
+  "initializeCommand": "mkdir -p ${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}--local-share-chezmoi",
   // or write the project's AWS credentials first; `|| true` still starts the container when that fails
   // "initializeCommand": "mise run aws-devcontainer || true",
   // runs before crib installs my dotfiles; default/ and mini/ inline the same apt install (mini without socat),

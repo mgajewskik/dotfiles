@@ -83,10 +83,15 @@ if command -v crib > /dev/null ; then
       root=${root:h}
     done
     [[ $root == / ]] && root=$PWD
-    local key="/workspaces/${root:t}${PWD#$root}"
-    key=${key//[^A-Za-z0-9]/-}
-    mkdir -p "$HOME/.claude/projects/$key"
-    print -r -- "\"type=bind,source=\${localEnv:HOME}/.claude/projects/$key,target=/home/vscode/.claude/projects/$key\""
+    local host_key=${PWD//[^A-Za-z0-9]/-}
+    local source_key=$host_key
+    if [[ ${USER//[^A-Za-z0-9]/-} == $USER && $source_key == -home-${USER}-* ]]; then
+      source_key="-home-\${localEnv:USER}-${source_key#-home-${USER}-}"
+    fi
+    local target_key="/workspaces/${root:t}${PWD#$root}"
+    target_key=${target_key//[^A-Za-z0-9]/-}
+    mkdir -p "$HOME/.claude/projects/$host_key"
+    print -r -- "\"type=bind,source=\${localEnv:HOME}/.claude/projects/$source_key,target=/home/vscode/.claude/projects/$target_key\""
   }
 
   # run in the project root: saves the running container over crib's snapshot, which `crib down && crib up` and a

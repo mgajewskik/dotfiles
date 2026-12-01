@@ -91,10 +91,11 @@ and runs `setup.sh`. To start from my default container, in the project root:
 ```sh
 mkdir -p .devcontainer && cp ~/.local/share/chezmoi/.devcontainer/default/devcontainer.json .devcontainer/
 cp ~/.local/share/chezmoi/.devcontainer/default/.cribrc .
-claude-path                           # creates the host folder for Claude's memory mount
 echo .cribrc >> .git/info/exclude     # in someone else's repo
 crib up && crib shell
 ```
+
+`default/` and `mini/` mount `~/.claude/projects/-home-${localEnv:USER}-dev-<repo>` onto the container's project folder so host and container share Claude sessions and memory. For repos outside `~/dev/` or with non-alphanumeric folder names, run `claude-path` in the project root to get the exact mount line.
 
 For the project's own dependencies, I add an executable `.devcontainer/setup.sh`. The container runs it from the
 project root on every start, after my dotfiles (so mise and its tools are there), which means it has to be safe to
@@ -111,10 +112,10 @@ re-run.
 
 To test this repo, `crib up && crib shell` in the checkout runs `setup.sh` from the working tree, uncommitted changes
 included. Its desktop is at http://localhost:6080 (password `vscode`). After changing `setup.sh`: `crib rebuild`.
-The first time on a host, the Claude folder and gpg socket it mounts must exist:
+The first time on a host, the gpg socket it mounts must exist:
 
 ```sh
-mkdir -p ~/.claude/projects/-workspaces-chezmoi-mount && gpg-connect-agent /bye
+gpg-connect-agent /bye
 ```
 
 ### AWS credentials in a container
