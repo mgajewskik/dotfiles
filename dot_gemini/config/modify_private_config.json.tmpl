@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+MISE="{{ if $m := lookPath "mise" }}{{ $m }}{{ else }}{{ joinPath .chezmoi.homeDir ".local/bin/mise" }}{{ end }}"
+if ! command -v jq >/dev/null; then
+  if [[ ! -x "$MISE" ]]; then
+    echo "modify_config.json: no jq, ~/.gemini/config/config.json left as is; run chezmoi apply again once mise installs jq" >&2
+    cat
+    exit 0
+  fi
+  jq() { "$MISE" exec jq -- jq "$@"; }
+fi
+
+current="$(cat)"
+[[ -n "${current//[[:space:]]/}" ]] || current="{}"
+
+jq '.plugins.swarm.enabled = false' <<<"$current"
