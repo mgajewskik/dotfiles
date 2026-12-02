@@ -1,6 +1,6 @@
 {
   "rtk": {
-    "enabled": {{ .container }},
+    "enabled": true,
     "PreToolUse": [
       {
         "matcher": "run_command",

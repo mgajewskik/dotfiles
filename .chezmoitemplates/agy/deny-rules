@@ -1,0 +1,34 @@
+{{- $base := list -}}
+{{- $rtk := list -}}
+{{- range . -}}
+{{-   $base = append $base . -}}
+{{-   if and (hasPrefix "command(regex:" .) (hasSuffix ")" .) -}}
+{{-     $re := trimPrefix "command(regex:" (trimSuffix ")" .) -}}
+{{-     if not (hasPrefix "[\\s\\S]*" $re) -}}
+{{-       $rtk = append $rtk (printf "command(regex:rtk %s)" $re) -}}
+{{-       $rtk = append $rtk (printf "command(regex:rtk \\S+ %s)" $re) -}}
+{{-     end -}}
+{{-   else if and (hasPrefix "command(" .) (hasSuffix ")" .) -}}
+{{-     $cmd := trimPrefix "command(" (trimSuffix ")" .) -}}
+{{-     $rtk = append $rtk (printf "command(rtk %s)" $cmd) -}}
+{{-     $rtk = append $rtk (printf "command(regex:rtk \\S+ %s)" (regexQuoteMeta $cmd)) -}}
+{{-   end -}}
+{{- end -}}
+{{- $guards := list
+      "command(rtk run)"
+      "command(rtk err)"
+      "command(rtk test)"
+      "command(rtk summary)"
+      "command(rtk proxy)"
+      "command(rtk bypass)"
+      "command(rtk rtk)"
+      "command(regex:rtk \\S+ rtk)"
+      "command(regex:rtk -\\S+ (?:proxy|bypass|run|err|test|summary))"
+      "command(regex:rtk -\\S+ -\\S+)"
+      "command(regex:rtk (?:--skip-env|--ultra-compact))"
+      "command(regex:rtk \\S+ (?:--skip-env|--ultra-compact))"
+      "command(regex:rtk \\S+ \\S+ (?:--skip-env|--ultra-compact))"
+      "command(regex:rtk \\S+ \\S+ \\S+ (?:--skip-env|--ultra-compact))"
+      "command(regex:rtk \\S*/\\S+)"
+      "command(regex:rtk -\\S+ \\S*/\\S+)" -}}
+{{- concat $base $rtk $guards | toJson -}}
