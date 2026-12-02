@@ -95,7 +95,7 @@ echo .cribrc >> .git/info/exclude     # in someone else's repo
 crib up && crib shell
 ```
 
-`default/` and `mini/` mount `~/.claude/projects/-home-${localEnv:USER}-dev-<repo>` onto the container's project folder so host and container share Claude sessions and memory. For repos outside `~/dev/` or with non-alphanumeric folder names, run `claude-path` in the project root to get the exact mount line.
+`default/` and `mini/` mount `~/.claude/projects/-home-${localEnv:USER}-dev-<repo>` onto the container's project folder so host and container share Claude sessions and memory, and mount `<repo>/.agy-profile` (git-ignored) onto `~/.gemini` to persist per-container `agy` sessions and settings across rebuilds. For repos outside `~/dev/` or with non-alphanumeric folder names, run `claude-path` in the project root to get the exact Claude mount line.
 
 For the project's own dependencies, I add an executable `.devcontainer/setup.sh`. The container runs it from the
 project root on every start, after my dotfiles (so mise and its tools are there), which means it has to be safe to

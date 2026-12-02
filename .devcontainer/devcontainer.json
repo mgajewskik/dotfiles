@@ -64,14 +64,16 @@
   // },
   // Mount the host project's Claude folder onto the container's /workspaces/<name> key so host and container share
   // sessions and memory. default/ and mini/ assume ~/dev/<name>; run `claude-path` for other locations or names with _ or .
+  // .agy-profile (git-ignored by my dotfiles) persists per-container agy sessions and chezmoi-managed ~/.gemini config
   "mounts": [
     // a host folder, read-only
     // "type=bind,source=${localEnv:HOME}/data,target=/data,readonly",
     "type=bind,source=${localEnv:XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.extra,target=/run/host-gpg/S.gpg-agent",
-    "type=bind,source=${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}--local-share-chezmoi,target=/home/vscode/.claude/projects/-workspaces-chezmoi"
+    "type=bind,source=${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}--local-share-chezmoi,target=/home/vscode/.claude/projects/-workspaces-chezmoi",
+    "type=bind,source=${localWorkspaceFolder}/.agy-profile,target=/home/vscode/.gemini"
   ],
   // runs on my host before the container is created
-  "initializeCommand": "mkdir -p ${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}--local-share-chezmoi",
+  "initializeCommand": "mkdir -p \"${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}--local-share-chezmoi\" \"${localWorkspaceFolder}/.agy-profile\"",
   // or write the project's AWS credentials first; `|| true` still starts the container when that fails
   // "initializeCommand": "mise run aws-devcontainer || true",
   // runs before crib installs my dotfiles; default/ and mini/ inline the same apt install (mini without socat),

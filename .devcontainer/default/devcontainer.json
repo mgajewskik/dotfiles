@@ -27,9 +27,10 @@
     "COLORTERM": "truecolor"
   },
   "mounts": [
-    "type=bind,source=${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}-dev-${localWorkspaceFolderBasename},target=/home/vscode/.claude/projects/-workspaces-${localWorkspaceFolderBasename}"
+    "type=bind,source=${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}-dev-${localWorkspaceFolderBasename},target=/home/vscode/.claude/projects/-workspaces-${localWorkspaceFolderBasename}",
+    "type=bind,source=${localWorkspaceFolder}/.agy-profile,target=/home/vscode/.gemini"
   ],
-  "initializeCommand": "mkdir -p ${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}-dev-${localWorkspaceFolderBasename}",
+  "initializeCommand": "mkdir -p \"${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}-dev-${localWorkspaceFolderBasename}\" \"${localWorkspaceFolder}/.agy-profile\"",
   "postCreateCommand": "sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends file build-essential jq socat bind9-dnsutils iputils-ping netcat-openbsd traceroute tcpdump mtr-tiny nmap iperf3 whois",
   "postStartCommand": {
     "project": "if [ -f .devcontainer/setup.sh ]; then .devcontainer/setup.sh; fi",

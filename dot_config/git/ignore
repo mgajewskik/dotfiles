@@ -8,6 +8,7 @@ Session.vim
 .work
 .work/**
 .browser-profile/
+.agy-profile/
 **/.devcontainer/aws/
 .box.env
 .aws/
