@@ -143,7 +143,11 @@
     "pickerGrouping": "grouped",
     "queuedMessages": "send-immediately",
     "toolPermission": "proceed-in-sandbox",
-    "vimInsertFirst": true
+    "vimInsertFirst": true,
+    "voice": {
+      "voice": "Tari",
+      "playbackSpeed": 1.25
+    }
   },
   "defaults": {
     "model": "Gemini 4 Neon (High)",
