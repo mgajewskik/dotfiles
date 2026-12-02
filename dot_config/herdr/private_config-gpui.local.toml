@@ -3,12 +3,15 @@
 
 # New installs start with the roomy rounded sidebar. Remove this line for
 # the managed default, or pick another layout listed in config-gpui.toml.
-layout = "normal"
+layout = "normal-rounded"
 theme = "Kanagawa Wave"
+status_icons = "rail"
+show_listening_ports = false
 
 [terminal]
 family = "JetBrainsMonoNL Nerd Font"
 size = 15.0
+padding_x = 0
 
 [sidebar]
 family = "JetBrainsMonoNL Nerd Font"
@@ -39,3 +42,6 @@ split_editor = "ctrl-shift-e"
 increase_font_size = ["ctrl-=", "ctrl-+"]
 decrease_font_size = "ctrl--"
 reset_font_size = "ctrl-0"
+
+[sound]
+volume = 50
