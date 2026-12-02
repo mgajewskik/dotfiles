@@ -136,9 +136,14 @@
       "enabled": true
     },
     "agentMode": "auto",
+    "editor": "nvim",
+    "editorMode": "vim",
     "enableTerminalSandbox": true,
+    "notifications": true,
     "pickerGrouping": "grouped",
-    "toolPermission": "proceed-in-sandbox"
+    "queuedMessages": "send-immediately",
+    "toolPermission": "proceed-in-sandbox",
+    "vimInsertFirst": true
   },
   "defaults": {
     "model": "Gemini 4 Neon (High)",
