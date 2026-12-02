@@ -1,4 +1,13 @@
 {
+  "herdr": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "bash '{{ .chezmoi.homeDir }}/.gemini/config/hooks/herdr-agent-state.sh' session",
+        "timeout": 10
+      }
+    ]
+  },
   "rtk": {
     "enabled": true,
     "PreToolUse": [
