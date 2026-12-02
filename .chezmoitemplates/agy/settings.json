@@ -137,6 +137,7 @@
     },
     "agentMode": "auto",
     "enableTerminalSandbox": true,
+    "pickerGrouping": "grouped",
     "toolPermission": "proceed-in-sandbox"
   },
   "defaults": {
