@@ -4,7 +4,8 @@
     "permissions": {
       "allow": [
         "command(ls)",
-        "mcp(context7/resolve-library-id)"
+        "mcp(context7/resolve-library-id)",
+        "read_url(*)"
       ],
 {{- if .container }}
       "deny": [
@@ -122,11 +123,12 @@
       "command": "~/.claude/statusline.sh",
       "enabled": true
     },
-    "toolPermission": "always-proceed"
+    "agentMode": "auto",
+    "enableTerminalSandbox": true,
+    "toolPermission": "proceed-in-sandbox"
   },
   "defaults": {
     "model": "Gemini 4 Neon (High)",
-    "agentMode": "accept-edits",
     "altScreenMode": "always"
   }
 }
