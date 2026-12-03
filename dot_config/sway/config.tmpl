@@ -72,7 +72,7 @@ bindsym $alt+Tab exec $menu
 bindsym $alt+r exec sh -c '$HOME/.config/sway/screen-record.sh toggle; pkill -RTMIN+8 waybar'
 bindsym $alt+Shift+r exec sh -c '$HOME/.config/sway/screen-record.sh region; pkill -RTMIN+8 waybar'
 bindsym $alt+w exec helium-browser
-bindsym $alt+e exec nemo ~/downloads
+bindsym $alt+e exec luciole ~/downloads
 bindsym $alt+p exec {{ if .nixos }}bitwarden{{ else }}bitwarden-desktop{{ end }}
 bindsym --release Control_R exec voxtype record toggle
 bindsym $alt+n exec makoctl mode -t do-not-disturb
@@ -202,6 +202,7 @@ for_window [title="Confirm to replace files.*"] floating enable
 for_window [app_id="pavucontrol"] floating enable
 for_window [app_id="udiskie"] floating enable
 for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="dev.noctalia.luciole-chooser"] floating enable
 
 bindsym $mod+r mode "resize"
 mode "resize" {

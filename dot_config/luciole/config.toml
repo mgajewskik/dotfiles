@@ -1,0 +1,14 @@
+schema_version = 1
+
+[browser]
+chooser_show_hidden = true
+color_scheme = "dark"
+directories_first = true
+group_by = "modified"
+hidden_last = true
+miller_column_width = 448
+show_hidden = true
+show_sidebar = true
+sort_by = "modified"
+sort_descending = false
+view_mode = "list"

@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec awk -v key="inode/directory" -v val="dev.noctalia.luciole.desktop" '
+function flush_blanks() {
+    if (blanks != "") {
+        printf "%s", blanks
+        blanks = ""
+    }
+}
+function leave_defaults() {
+    if (in_defaults) {
+        if (!written) {
+            print key "=" val
+            written = 1
+        }
+        flush_blanks()
+        in_defaults = 0
+    }
+}
+/^\[Default Applications\][[:space:]]*$/ {
+    leave_defaults()
+    seen_defaults = 1
+    in_defaults = 1
+    print
+    next
+}
+/^\[.*\]/ {
+    leave_defaults()
+    print
+    next
+}
+in_defaults && /^[[:space:]]*$/ {
+    blanks = blanks $0 "\n"
+    next
+}
+in_defaults && index($0, key "=") == 1 {
+    if (!written) {
+        flush_blanks()
+        print key "=" val
+        written = 1
+    }
+    next
+}
+in_defaults {
+    flush_blanks()
+    print
+    next
+}
+{
+    has_other = 1
+    last_blank = ($0 ~ /^[[:space:]]*$/)
+    print
+}
+END {
+    leave_defaults()
+    if (!seen_defaults) {
+        if (has_other && !last_blank) {
+            print ""
+        }
+        print "[Default Applications]"
+        print key "=" val
+    }
+}
+'

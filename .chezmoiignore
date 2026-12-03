@@ -12,6 +12,8 @@ README.md
 .config/waybar
 .config/mako
 .config/wlogout
+.config/luciole
+.config/mimeapps.list
 .config/xdg-desktop-portal
 .config/xdg-desktop-portal-wlr
 .config/gtk-3.0
@@ -20,6 +22,7 @@ README.md
 .config/autostart
 .config/systemd
 .config/user-dirs.dirs
+.local/share/dbus-1
 .local/share/easyeffects
 desktop
 downloads
