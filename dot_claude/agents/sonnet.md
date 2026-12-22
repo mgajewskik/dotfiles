@@ -1,7 +1,7 @@
 ---
 name: sonnet
 description: >
-  Cheaper Sonnet 5.5 helper for bounded work that needs some judgment but no
+  Cheaper Sonnet 5.6 helper for bounded work that needs some judgment but no
   design decisions: mechanical edits the brief fully specifies (applying a
   decided change across files, renames, updating config or docs to match),
   tracing call paths or data flow across files, synthesizing several docs or
@@ -9,7 +9,7 @@ description: >
   for plain read-only lookups, and this over general-purpose for the rest to
   save tokens. Do not use for architecture, ambiguous debugging, security
   review, or PASS-gate review; keep those on the inherited model.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: high
 disallowedTools: Agent
 ---
