@@ -54,12 +54,6 @@
             {
               "type": "command",
               "command": "env -u BASH_ENV rtk hook claude"
-{{- if not .container }}
-            },
-            {
-              "type": "command",
-              "command": "env -u BASH_ENV bash \"$HOME/.claude/hooks/block-cd-heredoc.sh\""
-{{- end }}
             }
           ]
         }
