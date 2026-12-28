@@ -11,18 +11,25 @@ set -uo pipefail
 
 plugins=(
   poweroutlet2/herdr-confirm-close-pane
-  ChmaraX/herdr-nvim
+  # v1.4.0's Linux x86_64 prebuilt binary requires GLIBC_2.43 (built on ubuntu-latest), which fails on
+  # Debian 13 (glibc 2.41) without cargo; unpin once upstream builds against an older glibc/musl or base images ship glibc >= 2.43.
+  ChmaraX/herdr-nvim@v1.3.1
 {{- if lookPath "cargo" }}
   thanhdat77/herdr-navigator
 {{- end }}
 )
 
 failed=()
-for plugin in "${plugins[@]}"; do
-  {{ template "tool-exec" . }}herdr plugin install "$plugin" --yes || failed+=("$plugin")
+for entry in "${plugins[@]}"; do
+  plugin="${entry%%@*}"
+  args=("$plugin" --yes)
+  if [[ "$entry" == *@* ]]; then
+    args+=(--ref "${entry#*@}")
+  fi
+  {{ template "tool-exec" . }}herdr plugin install "${args[@]}" || failed+=("${args[*]}")
 done
 
 if ((${#failed[@]})); then
-  echo "herdr plugins failed to install: ${failed[*]}" >&2
-  echo "retry each with: herdr plugin install <plugin> --yes" >&2
+  printf 'herdr plugins failed to install:\n' >&2
+  printf '  herdr plugin install %s\n' "${failed[@]}" >&2
 fi
