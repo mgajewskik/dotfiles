@@ -50,7 +50,9 @@
     // crib's shells get TERM=xterm and no COLORTERM, so truecolor themes fall back to 256 colours;
     // tmux and herdr panes set their own, so these only count in a shell straight from crib
     "TERM": "xterm-256color",
-    "COLORTERM": "truecolor"
+    "COLORTERM": "truecolor",
+    // host PipeWire (pipewire-pulse) socket mounted below; agy uses parec/paplay and Chrome uses libpulse0 over it
+    "PULSE_SERVER": "unix:/run/host-pulse/native"
     // without a desktop (mini/): my dotfiles skip the Chrome for Testing install (and its system libraries) when this is set
     // "DOTFILES_NO_BROWSER": "1"
     // AWS role credentials that `mise run aws-devcontainer` writes on my host (role and source profile from the
@@ -69,6 +71,13 @@
     // a host folder, read-only
     // "type=bind,source=${localEnv:HOME}/data,target=/data,readonly",
     "type=bind,source=${localEnv:XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.extra,target=/run/host-gpg/S.gpg-agent",
+    // host PipeWire (pipewire-pulse) audio socket (same bridge pattern as S.gpg-agent.extra): gives agy /voice live
+    // (parec/paplay) and Chrome both mic and speaker. Caveats: the container has live mic access while running, and
+    // the mount goes stale if host PipeWire restarts until `crib restart`. For opt-in audio without a host socket
+    // mount, run `agy mic-serve` on the host and set `ANTIGRAVITY_MIC` inside the container instead
+    "type=bind,source=${localEnv:XDG_RUNTIME_DIR}/pulse/native,target=/run/host-pulse/native",
+    // on WSL 2 (WSLg), swap the line above for WSLg's PulseAudio socket:
+    // "type=bind,source=/mnt/wslg/PulseServer,target=/run/host-pulse/native",
     "type=bind,source=${localEnv:HOME}/.claude/projects/-home-${localEnv:USER}--local-share-chezmoi,target=/home/vscode/.claude/projects/-workspaces-chezmoi",
     "type=bind,source=${localWorkspaceFolder}/.agy-profile,target=/home/vscode/.gemini"
   ],
