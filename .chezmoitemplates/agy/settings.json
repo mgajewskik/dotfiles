@@ -8,7 +8,13 @@
       "command(regex:git push (?:.* )?['\"]?\\+.*)"
       "command(regex:git push (?:.* )?['\"]?:\\S+.*)" -}}
 {{- $denyBase := list -}}
+{{- $agentMode := "auto" -}}
+{{- $enableTerminalSandbox := true -}}
+{{- $toolPermission := "proceed-in-sandbox" -}}
 {{- if .container -}}
+{{-   $agentMode = "accept-edits" -}}
+{{-   $enableTerminalSandbox = false -}}
+{{-   $toolPermission = "always-proceed" -}}
 {{-   range .claude.permissions.remote -}}
 {{-     $denyBase = append $denyBase (printf "command(regex:%s)" (regexQuoteMeta . | replace "\\*" "[\\s\\S]*")) -}}
 {{-   end -}}
@@ -150,14 +156,14 @@
       "command": "~/.claude/statusline.sh",
       "enabled": true
     },
-    "agentMode": "auto",
+    "agentMode": {{ $agentMode | toJson }},
     "editor": "nvim",
     "editorMode": "vim",
-    "enableTerminalSandbox": true,
+    "enableTerminalSandbox": {{ $enableTerminalSandbox }},
     "notifications": true,
     "pickerGrouping": "grouped",
     "queuedMessages": "send-immediately",
-    "toolPermission": "proceed-in-sandbox",
+    "toolPermission": {{ $toolPermission | toJson }},
     "vimInsertFirst": true,
     "voice": {
       "voice": "Tari",
