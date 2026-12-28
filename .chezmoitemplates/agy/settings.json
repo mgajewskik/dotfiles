@@ -1,3 +1,12 @@
+{{- $gitPushDeny := list
+      "command(regex:git push .*--force.*)"
+      "command(regex:git push (?:.* )?-[a-zA-Z0-9]*f[a-zA-Z0-9]*(?:\\s|$).*)"
+      "command(regex:git push .*--mirror.*)"
+      "command(regex:git push .*--delete.*)"
+      "command(regex:git push .*--prune.*)"
+      "command(regex:git push (?:.* )?-[a-zA-Z0-9]*d[a-zA-Z0-9]*(?:\\s|$).*)"
+      "command(regex:git push (?:.* )?['\"]?\\+.*)"
+      "command(regex:git push (?:.* )?['\"]?:\\S+.*)" -}}
 {{- $denyBase := list -}}
 {{- if .container -}}
 {{-   range .claude.permissions.remote -}}
@@ -61,8 +70,6 @@
         "command(nc -e)"
         "command(ncat -e)"
         "command(ssh -R)"
-        "command(regex:git push --force.*)"
-        "command(git push -f)"
         "command(git reset --hard)"
         "command(regex:git clean -[a-zA-Z]*f[a-zA-Z]*)"
         "command(git clean --force)"
@@ -106,6 +113,7 @@
         "command(podman system prune)"
         "command(podman volume rm)" -}}
 {{- end -}}
+{{- $denyBase = concat $denyBase $gitPushDeny -}}
 {
   "owned": {
     "$schema": "https://antigravity.google/schemas/v1/settings.json",
@@ -114,6 +122,7 @@
         "command(ls)",
         "mcp(context7/*)",
         "read_url(*)",
+        "read_file({{ .chezmoi.homeDir }}/.agents/skills)",
         "read_file({{ .chezmoi.homeDir }}/.local/share/mise/installs/github-rtk-ai-rtk)",
         "read_file(/nix/store)",
         "read_file(/nix/var/nix/profiles)",
@@ -126,7 +135,13 @@
 {{- else }}
         "read_file({{ .chezmoi.homeDir }}/.config/rtk)",
 {{- end }}
-        "write_file({{ .chezmoi.homeDir }}/{{ if eq .chezmoi.os "darwin" }}Library/Application Support/rtk{{ else }}.local/share/rtk{{ end }})"
+        "write_file({{ .chezmoi.homeDir }}/{{ if eq .chezmoi.os "darwin" }}Library/Application Support/rtk{{ else }}.local/share/rtk{{ end }})",
+        "command(git add)",
+        "command(git commit)",
+        "command(git push)",
+        "command(rtk git add)",
+        "command(rtk git commit)",
+        "command(rtk git push)"
       ],
       "deny": {{ includeTemplate "agy/deny-rules" $denyBase }}
     },
