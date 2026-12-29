@@ -1,0 +1,13 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $mcp := `{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}` | fromJson -}}
+{{- $current := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{- $current = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- merge $mcp $current | toPrettyJson -}}
